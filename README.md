@@ -135,3 +135,4 @@ src/
 5. Individual program detail pages
 6. Admin dashboard for lead management
 7. Unit tests (Jest + React Testing Library)
+# Accredian-Clone
