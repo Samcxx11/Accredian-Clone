@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&family=Bebas+Neue&display=swap');
+@import "tailwindcss";
+
+/* ── Tokens ── */
+:root {
+  --bg:       #04040a;
+  --bg2:      #07070f;
+  --border:   rgba(255,255,255,0.08);
+  --borderraise: rgba(255,255,255,0.14);
+  --t1: #f0f2f8;
+  --t2: #8892a4;
+  --t3: #404858;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--t1);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Sora',sans-serif}
+a{text-decoration:none;color:inherit}
+input,textarea,select,button{font-family:'Inter',sans-serif}
+
+/* ── Glass (navbar / pill buttons) ── */
+.glass{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.glass::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0.16) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+
+/* ── Card (section boxes – white/black, no blue) ── */
+.card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:18px;
+  transition:background .3s,border-color .3s,transform .3s,box-shadow .3s;
+}
+.card:hover{
+  background:rgba(255,255,255,0.06);
+  border-color:rgba(255,255,255,0.14);
+  transform:translateY(-5px);
+  box-shadow:0 24px 64px rgba(0,0,0,0.6);
+}
+
+/* ── Buttons ── */
+.btn-solid{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:#000;border:none;cursor:pointer;
+  padding:12px 28px;border-radius:100px;
+  font-weight:600;font-size:.9rem;
+  transition:background .2s,box-shadow .2s,transform .2s;text-decoration:none;
+}
+.btn-solid:hover{background:#e8ecf4;box-shadow:0 8px 28px rgba(255,255,255,.15);transform:translateY(-1px)}
+
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--t1);
+  border:1px solid rgba(255,255,255,.15);cursor:pointer;
+  padding:11px 28px;border-radius:100px;
+  font-weight:500;font-size:.9rem;
+  transition:background .2s,border-color .2s;text-decoration:none;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3)}
+
+/* ── Bebas Neue ("Captain America" bold display font) ── */
+.captain{font-family:'Bebas Neue',cursive;letter-spacing:.05em}
+
+/* ── Section label above headings ── */
+.slabel{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:14px;
+}
+.slabel::before{
+  content:'';width:20px;height:1.5px;
+  background:rgba(255,255,255,.25);border-radius:2px;display:inline-block;
+}
+
+/* ── Gradient text (white→grey, no blue) ── */
+.gtext{
+  background:linear-gradient(135deg,#fff,rgba(255,255,255,.45));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── Grid texture ── */
+.gtex{
+  background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:72px 72px;
+}
+
+/* ── Blur fade up (hero entrance) ── */
+@keyframes bfu{
+  from{opacity:0;filter:blur(18px);transform:translateY(36px)}
+  to  {opacity:1;filter:blur(0);   transform:translateY(0)}
+}
+.bfu{opacity:0;animation:bfu 1s ease-out forwards}
+
+/* ── Scroll reveal ── */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── Form inputs ── */
+.finput{
+  width:100%;padding:12px 16px;border-radius:10px;
+  font-size:.875rem;color:var(--t1);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  outline:none;transition:border-color .2s,background .2s;
+}
+.finput::placeholder{color:var(--t3)}
+.finput:focus{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+select.finput option{background:#0b0c14}
+
+/* ── Footer link silver glow on hover ── */
+.flink{
+  color:var(--t3);font-size:.83rem;
+  transition:color .2s,text-shadow .2s;
+}
+.flink:hover{
+  color:#e8ecf4;
+  text-shadow:0 0 10px rgba(232,236,244,.8),0 0 26px rgba(232,236,244,.4);
+}
+
+/* ── Search overlay ── */
+.soverlay{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding-top:10vh;
+  transition:opacity .2s,visibility .2s;
+}
+.soverlay.off{opacity:0;visibility:hidden;pointer-events:none}
+.sbox{
+  width:100%;max-width:620px;margin:0 16px;
+  background:rgba(10,11,18,.97);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.8);
+}
+.sinput{
+  width:100%;background:transparent;border:none;outline:none;
+  font-size:1.15rem;color:#f0f2f8;padding:20px 0;
+  font-family:'Inter',sans-serif;
+}
+.sinput::placeholder{color:#404858}
+.srow{
+  padding:12px 20px;font-size:.875rem;color:var(--t2);
+  cursor:pointer;display:flex;align-items:center;gap:10px;
+  transition:background .15s,color .15s;border-radius:8px;margin:2px 8px;
+}
+.srow:hover{background:rgba(255,255,255,.06);color:var(--t1)}
